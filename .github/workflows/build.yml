@@ -13,6 +13,8 @@ jobs:
             java: 21
     steps:
       - uses: actions/checkout@v4
+      - name: Unzip project
+        run: unzip -o string-cheese-gore.zip
       - uses: actions/setup-java@v4
         with:
           distribution: temurin
@@ -21,8 +23,8 @@ jobs:
         with:
           gradle-version: "8.8"
       - run: gradle build
-        working-directory: forge-${{ matrix.mc }}
+        working-directory: string-cheese-gore/forge-${{ matrix.mc }}
       - uses: actions/upload-artifact@v4
         with:
           name: stringcheese-${{ matrix.mc }}
-          path: forge-${{ matrix.mc }}/build/libs/*.jar
+          path: string-cheese-gore/forge-${{ matrix.mc }}/build/libs/*.jar
